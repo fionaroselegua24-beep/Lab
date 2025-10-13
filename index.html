@@ -1,266 +1,226 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Fiona Rose — Resume</title>
-
-  <!-- Google fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
-
-  <style>
-    :root{
-      --accent:#222;
-      --muted:#777;
-      --light:#f6f6f6;
-      --page-bg:#2b2b2b; /* outer border color like the image */
-      --paper:#ffffff;
-      --line:#e6e6e6;
-      --maxw:900px;
-    }
-
-    html,body{height:100%;margin:0;background:var(--page-bg);font-family:"Open Sans",sans-serif;color:var(--accent);}
-    .paper-wrap{
-      box-sizing:border-box;
-      width:calc(var(--maxw));
-      max-width:95%;
-      margin:28px auto;
-      background:var(--paper);
-      padding:34px 46px;
-      box-shadow:0 0 0 12px rgba(0,0,0,0.65);
-    }
-
-    /* Header / Name */
-    header{ text-align:center; margin-bottom:18px; }
-    .name{
-      font-family:"Montserrat",sans-serif;
-      font-size:36px;
-      letter-spacing:1px;
-      margin:0;
-      color:#111;
-    }
-    .title{color:var(--muted); font-size:13px; margin-top:6px; font-weight:600;}
-
-    /* Hex logo */
-    .logo-wrap{display:flex;justify-content:center;margin:18px 0;}
-    .hex{
-      width:86px;height:100px;
-      position:relative;
-      display:inline-block;
-      transform:rotate(0deg);
-      margin:0;
-    }
-    .hex:before, .hex:after{
-      content:"";
-      position:absolute;
-      width:0;height:0;
-      left:0;right:0;margin:auto;
-      border-left:43px solid transparent;
-      border-right:43px solid transparent;
-    }
-    .hex:before{
-      border-bottom:25px solid #222; top:0;
-    }
-    .hex .mid{
-      width:86px;height:50px;background:#222; margin-top:25px;
-      display:flex;align-items:center;justify-content:center;color:#fff;font-family:"Montserrat";
-      font-weight:700; font-size:22px;
-    }
-    .hex:after{
-      border-top:25px solid #222; bottom:0;
-    }
-
-    /* contact / portfolio row */
-    .contact-row{display:flex; gap:20px; align-items:flex-start; justify-content:space-between; margin:12px 0 22px; padding:12px 0; border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
-    .contact-col{flex:1; font-size:13px; color:var(--muted);}
-    .contact-col strong{color:var(--accent); font-weight:700;}
-    .contact-sep{width:1px;background:var(--line); margin:0 18px;}
-
-    /* main sections */
-    .section{margin:22px 0;}
-    .section h2{
-      margin:0 0 14px 0;
-      font-family:"Montserrat"; font-size:16px; letter-spacing:0.6px; color:var(--accent);
-      border-bottom:1px solid var(--line); padding-bottom:8px;
-    }
-
-    /* timeline / two-column entries */
-    .entries{display:block;}
-    .entry{
-      display:grid;
-      grid-template-columns: 170px 1fr;
-      gap:18px;
-      padding:16px 0;
-      align-items:start;
-      border-bottom:1px dashed var(--light);
-    }
-    .entry:last-child{border-bottom:none;}
-    .entry .left{
-      font-size:12px;
-      color:var(--muted);
-      text-transform:uppercase;
-      font-weight:700;
-    }
-    .entry .left .role{color:var(--accent); font-weight:800; font-size:13px;}
-    .entry .right .company{font-weight:700; color:#111; font-size:13px; margin-bottom:6px;}
-    .entry .right .desc{font-size:13px; color:var(--muted); line-height:1.45;}
-
-    /* two-column bottom blocks (Expertise / Awards) */
-    .two-col{display:flex; gap:28px; margin-top:12px;}
-    .col{flex:1; background:transparent;}
-    .skills-list{font-size:13px; color:var(--muted); padding-left:12px;}
-    .skills-list li{margin-bottom:6px;}
-
-    /* icons (simple) */
-    .icon-row{display:flex; gap:16px; align-items:center;}
-    .icon{
-      width:40px;height:40px;border-radius:8px;border:1px solid var(--line); display:inline-flex; align-items:center; justify-content:center;font-weight:700;color:var(--accent);
-    }
-
-    /* print: shrink margins and hide shadow */
-    @media print{
-      body{background:white;}
-      .paper-wrap{box-shadow:none;margin:0;padding:20px; width:100%;}
-      .hex{transform:scale(0.9);}
-    }
-
-    /* responsive */
-    @media (max-width:720px){
-      .contact-row{flex-direction:column; gap:8px;}
-      .entry{grid-template-columns: 1fr; }
-      .entry .left{margin-bottom:8px;}
-      .two-col{flex-direction:column;}
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo App - Spring Boot CRUD</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="paper-wrap">
+<div class="container">
     <header>
-      <h1 class="name">FIONA ROSE LEGUA</h1>
-      <div class="title">Information Technology Student — IT Support & System Administration</div>
+        <h1>Todo App</h1>
+        <p class="subtitle">Spring Boot CRUD Operations</p>
+        <div id="connection-status" class="connection-status status-checking">
 
-      <div class="logo-wrap" aria-hidden="true">
-        <div class="hex" role="img" aria-label="logo">
-          <div class="mid">Poning</div>
         </div>
-      </div>
     </header>
 
-    <!-- contact / portfolio -->
-    <div class="contact-row">
-      <div class="contact-col">
-        <div><strong>Contact</strong></div>
-        <div style="margin-top:8px;">
-          Phone: 0927-394-4603<br>
-          Email: fionaroselegua24@gmail.com<br>
-          Location: Brgy Buenavista Rosario Northern Samar
-        </div>
-      </div>
+    <div class="app-container">
+        <!-- Form Section -->
+        <section class="form-section">
+            <h2 id="form-title">Add New Todo</h2>
+            <form id="todo-form">
+                <input type="hidden" id="todo-id">
 
-      <div class="contact-sep" aria-hidden="true"></div>
+                <div class="form-group">
+                    <label for="username">Username *</label>
+                    <input type="text" id="username" value="user123" required>
+                </div>
 
-      <div class="contact-col" style="text-align:left;">
-        <div><strong>Portfolio</strong></div>
-        <div style="margin-top:8px;">
-          Facebook: Fiona Rose Legua<br>
-          Instagram: https://www.instagram.com/_ffi.ona?igsh=MWs2YWRiMG9qeTZvaQ==<br>
-          Gmail: fionaroselegua24@gmail.com
-        </div>
-      </div>
+                <div class="form-group">
+                    <label for="description">Description *</label>
+                    <textarea id="description" placeholder="Enter todo description" required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="targetDate">Target Date</label>
+                    <input type="date" id="targetDate">
+                </div>
+
+                <div class="form-group">
+                    <label for="done" class="checkbox-label">
+                        <input type="checkbox" id="done">
+                        <span class="checkmark"></span>
+                        Mark as done
+                    </label>
+                </div>
+
+                <div class="btn-group">
+                    <button type="submit" class="btn btn-primary" id="submit-btn">
+                        <span class="btn-text">Add Todo</span>
+                        <div class="btn-spinner hidden"></div>
+                    </button>
+                    <button type="button" class="btn btn-warning" id="cancel-btn" style="display: none;">
+                        Cancel Edit
+                    </button>
+                </div>
+            </form>
+
+            <!-- Debug Panel -->
+            <div class="debug-panel">
+                <h3>Debug Information</h3>
+                <div class="debug-logs" id="debug-logs">
+                    <div>App initialized...</div>
+                </div>
+                <button id="clear-debug" class="btn btn-warning">Clear Logs</button>
+            </div>
+        </section>
+
+        <!-- List Section -->
+        <section class="list-section">
+            <div class="list-header">
+                <h2>Your Todos</h2>
+                <div class="list-controls">
+                    <button id="refresh-btn" class="btn btn-primary">🔄 Refresh</button>
+                    <select id="filter-select">
+                        <option value="all">All Todos</option>
+                        <option value="done">Done</option>
+                        <option value="pending">Pending</option>
+                    </select>
+                </div>
+            </div>
+
+            <div id="loading-indicator" class="loading">
+                <div class="spinner"></div>
+                <p>Loading todos from Spring Boot...</p>
+            </div>
+
+            <ul id="todo-list" class="todo-list hidden"></ul>
+
+            <div id="empty-state" class="empty-state hidden">
+                <div class="empty-icon">📝</div>
+                <h3>No todos yet</h3>
+                <p>Add your first todo to get started!</p>
+            </div>
+
+            <div id="error-state" class="error-state hidden">
+                <div class="empty-icon">❌</div>
+                <h3>Connection Error</h3>
+                <p id="error-message">Unable to connect to Spring Boot</p>
+                <div class="error-actions">
+                    <button id="retry-btn" class="btn btn-primary">Retry Connection</button>
+                    <button id="test-endpoints-btn" class="btn btn-warning">Test Endpoints</button>
+                </div>
+            </div>
+        </section>
     </div>
+</div>
 
-    <!-- Experience section -->
-    <section class="section">
-      <h2>Experience</h2>
-      <div class="entries">
-        <div class="entry">
-          <div class="left">
-            <div class="role">IT Support Intern</div>
-            <div style="margin-top:8px; font-weight:600;">Mar — May 2025</div>
-          </div>
-          <div class="right">
-            <div class="company">University of Eastern Philippines — Computer Laboratory</div>
-            <div class="desc">
-              Assisted students and faculty with troubleshooting hardware and software issues, performed system updates and software installations, maintained printers and lab network connectivity.
+<div id="notification" class="notification"></div>
+<script src="app.js"></script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo App - Spring Boot CRUD</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+    <header>
+        <h1>Todo App</h1>
+        <p class="subtitle">Spring Boot CRUD Operations</p>
+        <div id="connection-status" class="connection-status status-checking">
+
+        </div>
+    </header>
+
+    <div class="app-container">
+        <!-- Form Section -->
+        <section class="form-section">
+            <h2 id="form-title">Add New Todo</h2>
+            <form id="todo-form">
+                <input type="hidden" id="todo-id">
+
+                <div class="form-group">
+                    <label for="username">Username *</label>
+                    <input type="text" id="username" value="user123" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="description">Description *</label>
+                    <textarea id="description" placeholder="Enter todo description" required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="targetDate">Target Date</label>
+                    <input type="date" id="targetDate">
+                </div>
+
+                <div class="form-group">
+                    <label for="done" class="checkbox-label">
+                        <input type="checkbox" id="done">
+                        <span class="checkmark"></span>
+                        Mark as done
+                    </label>
+                </div>
+
+                <div class="btn-group">
+                    <button type="submit" class="btn btn-primary" id="submit-btn">
+                        <span class="btn-text">Add Todo</span>
+                        <div class="btn-spinner hidden"></div>
+                    </button>
+                    <button type="button" class="btn btn-warning" id="cancel-btn" style="display: none;">
+                        Cancel Edit
+                    </button>
+                </div>
+            </form>
+
+            <!-- Debug Panel -->
+            <div class="debug-panel">
+                <h3>Debug Information</h3>
+                <div class="debug-logs" id="debug-logs">
+                    <div>App initialized...</div>
+                </div>
+                <button id="clear-debug" class="btn btn-warning">Clear Logs</button>
             </div>
-          </div>
-        </div>
+        </section>
 
-        <div class="entry">
-          <div class="left">
-            <div class="role">Student Project</div>
-            <div style="margin-top:8px; font-weight:600;">Aug 2024 — Dec 2024</div>
-          </div>
-          <div class="right">
-            <div class="company">Local Clinic Network Setup</div>
-            <div class="desc">
-              Designed and deployed a small LAN for a local clinic: configured router/firewall rules, set up file sharing and backups, and provided user training on basic troubleshooting and security best practices.
+        <!-- List Section -->
+        <section class="list-section">
+            <div class="list-header">
+                <h2>Your Todos</h2>
+                <div class="list-controls">
+                    <button id="refresh-btn" class="btn btn-primary">🔄 Refresh</button>
+                    <select id="filter-select">
+                        <option value="all">All Todos</option>
+                        <option value="done">Done</option>
+                        <option value="pending">Pending</option>
+                    </select>
+                </div>
             </div>
-          </div>
-        </div>
-      </div>
-    </section>
 
-    <!-- Education -->
-    <section class="section">
-      <h2>Education</h2>
-      <div class="entries">
-        <div class="entry">
-          <div class="left">
-            <div class="role">Bachelor of Science — IT (ongoing)</div>
-            <div style="margin-top:8px; font-weight:600;">Expected 2026</div>
-          </div>
-          <div class="right">
-            <div class="company">ABC University</div>
-            <div class="desc">
-              Coursework includes Networking, System Administration, Database Systems, Programming (Python, Java), and Cybersecurity fundamentals.
+            <div id="loading-indicator" class="loading">
+                <div class="spinner"></div>
+                <p>Loading todos from Spring Boot...</p>
             </div>
-          </div>
-        </div>
 
-        <div class="entry">
-          <div class="left">
-            <div class="role">TESDA NC II</div>
-            <div style="margin-top:8px; font-weight:600;">2023</div>
-          </div>
-          <div class="right">
-            <div class="company">Computer Systems Servicing</div>
-            <div class="desc">
-              Certification in hardware servicing, installation and configuration of software, basic networking and troubleshooting.
+            <ul id="todo-list" class="todo-list hidden"></ul>
+
+            <div id="empty-state" class="empty-state hidden">
+                <div class="empty-icon">📝</div>
+                <h3>No todos yet</h3>
+                <p>Add your first todo to get started!</p>
             </div>
-          </div>
-        </div>
-      </div>
-    </section>
 
-    <!-- bottom columns -->
-    <div class="two-col">
-      <div class="col">
-        <h2>Expertise</h2>
-        <ul class="skills-list">
-          <li>Hardware Troubleshooting & Repair</li>
-          <li>Network Setup & Configuration (LAN/Wi-Fi)</li>
-          <li>Windows & Linux System Administration</li>
-          <li>Software Installation & Imaging</li>
-          <li>Customer/User Support & Documentation</li>
-          <li>Basic Scripting (Python)</li>
-        </ul>
-      </div>
-
-      <div class="col">
-        <h2>Awards & Certificates</h2>
-        <div style="font-size:13px;color:var(--muted);">
-          <strong>TESDA NC II</strong> — Computer Systems Servicing (2023)<br><br>
-          <strong>Volunteer Recognition</strong> — IT support for community clinic (2024)<br><br>
-          <strong>Course Merit</strong> — Networking Fundamentals (2023)
-        </div>
-      </div>
+            <div id="error-state" class="error-state hidden">
+                <div class="empty-icon">❌</div>
+                <h3>Connection Error</h3>
+                <p id="error-message">Unable to connect to Spring Boot</p>
+                <div class="error-actions">
+                    <button id="retry-btn" class="btn btn-primary">Retry Connection</button>
+                    <button id="test-endpoints-btn" class="btn btn-warning">Test Endpoints</button>
+                </div>
+            </div>
+        </section>
     </div>
+</div>
 
-    <!-- footer small -->
-    <footer style="margin-top:26px; text-align:center; color:var(--muted); font-size:12px;">
-      Last updated • 2025
-    </footer>
-  </div>
+<div id="notification" class="notification"></div>
+<script src="app.js"></script>
 </body>
 </html>
